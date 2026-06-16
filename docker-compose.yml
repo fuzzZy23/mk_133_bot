@@ -1,0 +1,16 @@
+services:
+  telegram-comment-bot:
+    build: .
+    container_name: telegram-comment-bot
+    restart: always
+    init: true
+    stop_grace_period: 20s
+    env_file:
+      - .env
+    volumes:
+      - ./config:/app/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
